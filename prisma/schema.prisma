@@ -1,0 +1,238 @@
+// EVLIA PostgreSQL + Prisma Production Schema (Blueprint §3 & §12 Phase 2)
+// Configure DATABASE_URL in .env to run `npx prisma migrate dev` on Supabase or Neon.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum Gender {
+  BOY
+  GIRL
+  UNISEX
+}
+
+enum OrderChannel {
+  WEBSITE
+  WHATSAPP_MANUAL
+  WHATSAPP_AI_DRAFT
+}
+
+enum OrderStatus {
+  DRAFT
+  NEW
+  CONFIRMED
+  PACKING
+  DISPATCHED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  COD
+  PAYHERE
+  KOKO
+  MINTPAY
+  BANK_TRANSFER
+}
+
+enum RequestStatus {
+  PENDING
+  QUOTE_SENT
+  APPROVED
+  COMPLETED
+  DECLINED
+}
+
+model User {
+  id               String        @id @default(cuid())
+  email            String?       @unique
+  phone            String?       @unique
+  name             String
+  passwordHash     String?
+  role             UserRole      @default(CUSTOMER)
+  whatsappOptIn    Boolean       @default(true)
+  savedAddresses   Json          @default("[]")
+  wishlistSlugs    String[]      @default([])
+  babyProfiles     BabyProfile[]
+  orders           Order[]
+  customRequests   CustomRequest[]
+  reviews          Review[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model BabyProfile {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  birthday   DateTime
+  gender     Gender   @default(UNISEX)
+  heightCm   Float?
+  weightKg   Float?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Product {
+  id                String           @id @default(cuid())
+  slug              String           @unique
+  sku               String           @unique
+  title             String
+  subtitle          String
+  description       String
+  category          String
+  gender            Gender           @default(UNISEX)
+  priceLkr          Int
+  compareAtLkr      Int?
+  fabric            String
+  careInstructions  String[]
+  badges            String[]
+  isFeatured        Boolean          @default(false)
+  isNewArrival      Boolean          @default(false)
+  glbModelUrl       String?
+  variants          ProductVariant[]
+  fitOnAssets       FitOnAsset[]
+  reviews           Review[]
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+}
+
+model ProductVariant {
+  id         String   @id @default(cuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  ageStage   String   // 0-3M, 3-6M, 6-12M, 1-2Y, 2-3Y
+  colorName  String
+  colorHex   String
+  stock      Int      @default(0)
+  skuSuffix  String
+}
+
+model FitOnAsset {
+  id         String  @id @default(cuid())
+  productId  String
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  ageStage   String
+  colorName  String
+  frontUrl   String
+  sideUrl    String
+  macroUrl   String
+}
+
+model Order {
+  id                 String        @id @default(cuid())
+  orderNumber        String        @unique
+  userId             String?
+  user               User?         @relation(fields: [userId], references: [id])
+  channel            OrderChannel  @default(WEBSITE)
+  status             OrderStatus   @default(NEW)
+  customerName       String
+  customerPhone      String
+  customerEmail      String?
+  addressLine        String
+  city               String
+  district           String
+  deliveryMethod     String        @default("STANDARD")
+  paymentMethod      PaymentMethod @default(COD)
+  paymentStatus      String        @default("PENDING")
+  subtotalLkr        Int
+  shippingFeeLkr     Int
+  discountLkr        Int           @default(0)
+  giftWrapFeeLkr     Int           @default(0)
+  giftMessage        String?
+  promoCode          String?
+  totalLkr           Int
+  courierName        String?
+  trackingNumber     String?
+  rawWhatsappMessage String?
+  items              OrderItem[]
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+}
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productSlug String
+  sku         String
+  title       String
+  ageStage    String
+  colorName   String
+  unitPrice   Int
+  quantity    Int
+  imageUrl    String
+}
+
+model CustomRequest {
+  id               String        @id @default(cuid())
+  requestNumber    String        @unique
+  userId           String?
+  user             User?         @relation(fields: [userId], references: [id])
+  name             String
+  whatsappNumber   String
+  babyAgeSize      String
+  requestType      String
+  itemSkuOrType    String
+  preferredColors  String
+  quantity         Int           @default(1)
+  budgetRange      String
+  referencePhoto   String?
+  notes            String?
+  quotedPriceLkr   Int?
+  status           RequestStatus @default(PENDING)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model Coupon {
+  id             String    @id @default(cuid())
+  code           String    @unique
+  description    String
+  discountType   String    // PERCENT or FIXED
+  value          Int
+  minOrderLkr    Int       @default(0)
+  active         Boolean   @default(true)
+  usageCount     Int       @default(0)
+  createdAt      DateTime  @default(now())
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  authorName  String
+  city        String
+  babyAge     String
+  rating      Int
+  comment     String
+  photoUrl    String?
+  verified    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model StoreSettings {
+  id                     String  @id @default("default")
+  announcementText       String
+  whatsappNumber         String
+  freeShippingThreshold  Int     @default(7500)
+  giftWrapFee            Int     @default(450)
+  colomboExpressFee      Int     @default(650)
+  districtFees           Json
+  courierTemplates       Json
+  n8nWebhookUrl          String?
+  whatsappCloudActive    Boolean @default(true)
+}

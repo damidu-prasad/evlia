@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="EVLIA Brand Seal">
+  <circle cx="100" cy="100" r="96" fill="#F8C8B4" />
+  <circle cx="100" cy="100" r="88" stroke="#9E3520" stroke-width="1.5" stroke-opacity="0.35" stroke-dasharray="4 4" />
+  <g transform="translate(68, 30)">
+    <circle cx="24" cy="20" r="8" fill="#9E3520" />
+    <circle cx="40" cy="30" r="5.3" fill="#9E3520" />
+    <path d="M12 56C12 40.5 20 31.5 29.8 31.5C35.5 31.5 40.2 34.4 43.6 39C46.5 42.8 48.8 47.4 48.8 56H42.8C42.8 49.2 40.6 45.2 38.1 42.4C35.9 40 33.1 38.6 30.1 38.6C24 38.6 19.5 44.2 19.5 56H12Z" fill="#9E3520" />
+    <path d="M26.8 50.8C26.8 45.8 30.8 42 35.8 42C40.2 42 43.6 45.3 43.6 50.8H26.8Z" fill="#FFFDF7" />
+    <path d="M34.8 17.5C34.8 15.6 36.3 14.2 38.1 14.2C39.2 14.2 40.2 14.8 40.7 15.6C41.2 14.8 42.2 14.2 43.3 14.2C45.1 14.2 46.6 15.6 46.6 17.5C46.6 20.7 40.7 24.3 40.7 24.3C40.7 24.3 34.8 20.7 34.8 17.5Z" fill="#9E3520" />
+  </g>
+  <text x="100" y="132" text-anchor="middle" fill="#9E3520" font-family="Georgia, 'Cormorant Garamond', 'Playfair Display', serif" font-size="34" font-weight="700" letter-spacing="6">EVLIA</text>
+  <text x="100" y="152" text-anchor="middle" fill="#3B2621" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.5">BABY BOUTIQUE · SRI LANKA</text>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "name": "EVLIA — Baby Clothing & Owner Admin",
+  "short_name": "EVLIA",
+  "description": "Soft, baby-safe organic clothing & mobile-first Owner Admin PWA for Sri Lanka.",
+  "start_url": "/admin",
+  "display": "standalone",
+  "background_color": "#FFFDFB",
+  "theme_color": "#96351E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://wykowfaliycxlguaukoe.supabase.co/storage/v1/object/public/evlia-media/logo/evlia-icon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://wykowfaliycxlguaukoe.supabase.co/storage/v1/object/public/evlia-media/logo/evlia-circle.png",
+      "sizes": "640x640",
+      "type": "image/png"
+    }
+  ]
+}
